@@ -23,7 +23,8 @@ export function useMatchSocket(matchId) {
 
     function connect() {
       const proto = window.location.protocol === 'https:' ? 'wss' : 'ws';
-      const url = `${proto}://${window.location.host}/ws?matchId=${encodeURIComponent(matchId)}&since=${lastSeqRef.current}`;
+      const wsBase = (import.meta.env.VITE_WS_URL || `${proto}://${window.location.host}/ws`).replace(/\/+$/, '');
+      const url = `${wsBase}?matchId=${encodeURIComponent(matchId)}&since=${lastSeqRef.current}`;
       const ws = new WebSocket(url);
       wsRef.current = ws;
 
